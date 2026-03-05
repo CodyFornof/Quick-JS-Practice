@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Discount & Tip Calculator</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+        }
+        
+        .container {
+            background: white;
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            width: 100%;
+            max-width: 450px;
+        }
+        
+        h1 {
+            margin: 0 0 30px 0;
+            color: #333;
+            text-align: center;
+        }
+        
+        .input-group {
+            margin-bottom: 20px;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 8px;
+            color: #555;
+            font-weight: bold;
+        }
+        
+        input {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #ddd;
+            border-radius: 5px;
+            font-size: 16px;
+            box-sizing: border-box;
+        }
+        
+        input:focus {
+            outline: none;
+            border-color: #f5576c;
+        }
+        
+        .button-group {
+            display: flex;
+            gap: 10px;
+            margin-top: 25px;
+        }
+        
+        button {
+            flex: 1;
+            padding: 14px;
+            border: none;
+            border-radius: 5px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        #discountBtn {
+            background: #4CAF50;
+            color: white;
+        }
+        
+        #discountBtn:hover {
+            background: #45a049;
+        }
+        
+        #tipBtn {
+            background: #2196F3;
+            color: white;
+        }
+        
+        #tipBtn:hover {
+            background: #0b7dda;
+        }
+        
+        #result {
+            margin-top: 25px;
+            padding: 20px;
+            background: #f8f9fa;
+            border-radius: 5px;
+            text-align: center;
+            color: #333;
+            min-height: 20px;
+            line-height: 1.6;
+        }
+        
+        #result.show {
+            background: #e8f5e9;
+            border: 2px solid #4CAF50;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>💰 Calculator</h1>
+        
+        <div class="input-group">
+            <label for="amount">Amount ($):</label>
+            <input type="number" id="amount" placeholder="e.g., 100" step="0.01">
+        </div>
+        
+        <div class="input-group">
+            <label for="percentage">Percentage (%):</label>
+            <input type="number" id="percentage" placeholder="e.g., 15" step="0.1">
+        </div>
+        
+        <div class="button-group">
+            <button id="discountBtn">Calculate Discount</button>
+            <button id="tipBtn">Calculate Tip</button>
+        </div>
+        
+        <div id="result"></div>
+    </div>
+
+    <script>
+        // YOUR JAVASCRIPT CODE GOES HERE
+
+        let result = document.getElementById('result');
+
+        let discountButton = document.getElementById('discountBtn');
+        let tipButton = document.getElementById('tipBtn');
+
+        const discount = () => {
+            let amount = document.getElementById('amount').value;
+            let percentage = document.getElementById('percentage').value;
+            let discount = (amount * percentage) / 100;
+            amount = parseFloat(amount) - parseFloat(discount);
+            result.innerHTML = `$${amount.toFixed(2)}`;
+        };
+
+        const tip = () => {
+            let amount = document.getElementById('amount').value;
+            let percentage = document.getElementById('percentage').value;
+            let tip = (amount * percentage) / 100;
+            console.log(`amount: ${amount}, percentage: ${percentage}, tip: ${tip}`)
+            amount = parseFloat(amount) + parseFloat(tip);
+            result.innerHTML = `$${amount.toFixed(2)}`;
+        };
+
+        discountButton.addEventListener('click', discount);
+        tipButton.addEventListener('click', tip);
+
+    </script>
+</body>
+</html>
